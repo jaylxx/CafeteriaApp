@@ -34,7 +34,7 @@ public class HomeActivity extends AppCompatActivity {
         binding.btnFoodDetails.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Intent intent = new Intent(HomeActivity.this, FoodItemDetailsActivity.class);
+                Intent intent = new Intent(HomeActivity.this, FoodItemListActivity.class);
                 startActivity(intent);
             }
         });

@@ -32,6 +32,9 @@
         <activity
             android:name=".FoodItemDetailsActivity"
             android:exported="false" />
+        <activity
+            android:name=".FoodItemListActivity"
+            android:exported="false" />
     </application>
 
 </manifest>
