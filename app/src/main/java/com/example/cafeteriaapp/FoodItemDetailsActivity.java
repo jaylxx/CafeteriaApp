@@ -8,6 +8,7 @@ import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.example.cafeteriaapp.databinding.ActivityFoodItemDetailsBinding;
+import com.example.cafeteriaapp.model.Cart;
 import com.example.cafeteriaapp.model.FoodItem;
 
 public class FoodItemDetailsActivity extends AppCompatActivity {
@@ -27,7 +28,7 @@ public class FoodItemDetailsActivity extends AppCompatActivity {
             }
         });
 
-        FoodItem item;
+        final FoodItem item;
         if (Build.VERSION.SDK_INT >= 33) {
             item = getIntent().getSerializableExtra("foodItem", FoodItem.class);
         } else {
@@ -65,6 +66,7 @@ public class FoodItemDetailsActivity extends AppCompatActivity {
         binding.btnAddToCart.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
+                Cart.add(item);
                 Toast.makeText(FoodItemDetailsActivity.this, "המנה נוספה לעגלה", Toast.LENGTH_SHORT).show();
             }
         });

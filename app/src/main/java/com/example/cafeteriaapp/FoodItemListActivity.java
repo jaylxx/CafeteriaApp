@@ -2,10 +2,12 @@ package com.example.cafeteriaapp;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.view.MenuItem;
 import android.view.View;
 import android.widget.AdapterView;
 
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.appcompat.widget.Toolbar;
 
 import com.example.cafeteriaapp.adapter.FoodItemAdapter;
 import com.example.cafeteriaapp.databinding.ActivityFoodItemListBinding;
@@ -27,6 +29,19 @@ public class FoodItemListActivity extends AppCompatActivity {
             @Override
             public void onClick(View v) {
                 finish();
+            }
+        });
+
+        binding.toolbar.inflateMenu(R.menu.list_menu);
+        binding.toolbar.setOnMenuItemClickListener(new Toolbar.OnMenuItemClickListener() {
+            @Override
+            public boolean onMenuItemClick(MenuItem item) {
+                if (item.getItemId() == R.id.action_open_cart) {
+                    Intent intent = new Intent(FoodItemListActivity.this, CartActivity.class);
+                    startActivity(intent);
+                    return true;
+                }
+                return false;
             }
         });
 

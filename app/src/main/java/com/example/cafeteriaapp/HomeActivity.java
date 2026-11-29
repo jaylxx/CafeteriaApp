@@ -58,7 +58,8 @@ public class HomeActivity extends AppCompatActivity {
             showExitDialog();
             return true;
         } else if (item.getItemId() == R.id.action_cart) {
-            binding.tvStatus.setText("העגלה שלך ריקה כרגע");
+            Intent intent = new Intent(HomeActivity.this, CartActivity.class);
+            startActivity(intent);
             return true;
         }
         return super.onOptionsItemSelected(item);
