@@ -1,5 +1,6 @@
 package com.example.cafeteriaapp;
 
+import android.os.Build;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Toast;
@@ -26,7 +27,17 @@ public class FoodItemDetailsActivity extends AppCompatActivity {
             }
         });
 
-        FoodItem item = new FoodItem("נקניקיה", "כריכים", 18.0, 5, true);
+        FoodItem item;
+        if (Build.VERSION.SDK_INT >= 33) {
+            item = getIntent().getSerializableExtra("foodItem", FoodItem.class);
+        } else {
+            item = (FoodItem) getIntent().getSerializableExtra("foodItem");
+        }
+
+        if (item == null) {
+            finish();
+            return;
+        }
 
         binding.tvName.setText(item.getName());
         binding.tvCategory.setText(item.getCategory());

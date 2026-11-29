@@ -1,7 +1,9 @@
 package com.example.cafeteriaapp;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
+import android.widget.AdapterView;
 
 import androidx.appcompat.app.AppCompatActivity;
 
@@ -38,5 +40,15 @@ public class FoodItemListActivity extends AppCompatActivity {
 
         FoodItemAdapter adapter = new FoodItemAdapter(this, foodItems);
         binding.lvFoodItems.setAdapter(adapter);
+
+        binding.lvFoodItems.setOnItemClickListener(new AdapterView.OnItemClickListener() {
+            @Override
+            public void onItemClick(AdapterView<?> parent, View view, int position, long id) {
+                FoodItem selected = foodItems.get(position);
+                Intent intent = new Intent(FoodItemListActivity.this, FoodItemDetailsActivity.class);
+                intent.putExtra("foodItem", selected);
+                startActivity(intent);
+            }
+        });
     }
 }
