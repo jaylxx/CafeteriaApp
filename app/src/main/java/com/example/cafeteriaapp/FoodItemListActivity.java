@@ -2,10 +2,10 @@ package com.example.cafeteriaapp;
 
 import android.os.Bundle;
 import android.view.View;
-import android.widget.ArrayAdapter;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+import com.example.cafeteriaapp.adapter.FoodItemAdapter;
 import com.example.cafeteriaapp.databinding.ActivityFoodItemListBinding;
 import com.example.cafeteriaapp.model.FoodItem;
 
@@ -36,7 +36,7 @@ public class FoodItemListActivity extends AppCompatActivity {
         foodItems.add(new FoodItem("סלט ירקות", "סלטים", 16, 5, true));
         foodItems.add(new FoodItem("שוקו", "שתייה", 7, 1, true));
 
-        ArrayAdapter<FoodItem> adapter = new ArrayAdapter<>(this, android.R.layout.simple_list_item_1, foodItems);
+        FoodItemAdapter adapter = new FoodItemAdapter(this, foodItems);
         binding.lvFoodItems.setAdapter(adapter);
     }
 }
