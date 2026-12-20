@@ -1,0 +1,30 @@
+{
+  "project_info": {
+    "project_number": "1049032118395",
+    "firebase_url": "https://cafeteriaapp-4560b-default-rtdb.firebaseio.com",
+    "project_id": "cafeteriaapp-4560b",
+    "storage_bucket": "cafeteriaapp-4560b.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1049032118395:android:b67b3036570b78ace292de",
+        "android_client_info": {
+          "package_name": "com.example.cafeteriaapp"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCy6PDcX6s-nroPzaqAtAG8WvSpBnKJPUg"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
