@@ -10,6 +10,9 @@ public class FoodItem implements Serializable {
     private int prepTime;
     private boolean available;
 
+    public FoodItem() {
+    }
+
     public FoodItem(String name, String category, double price, int prepTime, boolean available) {
         setName(name);
         setCategory(category);
