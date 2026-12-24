@@ -27,6 +27,7 @@ public class FoodItemListActivity extends AppCompatActivity {
     ActivityFoodItemListBinding binding;
     private ArrayList<FoodItem> foodItems;
     private FoodItemAdapter adapter;
+    private DatabaseReference foodItemsRef;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -59,7 +60,7 @@ public class FoodItemListActivity extends AppCompatActivity {
         binding.lvFoodItems.setAdapter(adapter);
 
         FirebaseDatabase database = FirebaseDatabase.getInstance();
-        DatabaseReference foodItemsRef = database.getReference("foodItems");
+        foodItemsRef = database.getReference("foodItems");
         foodItemsRef.addValueEventListener(new ValueEventListener() {
             @Override
             public void onDataChange(@NonNull DataSnapshot snapshot) {
@@ -67,6 +68,7 @@ public class FoodItemListActivity extends AppCompatActivity {
                 for (DataSnapshot child : snapshot.getChildren()) {
                     FoodItem item = child.getValue(FoodItem.class);
                     if (item != null) {
+                        item.setKey(child.getKey());
                         foodItems.add(item);
                     }
                 }
@@ -86,6 +88,15 @@ public class FoodItemListActivity extends AppCompatActivity {
                 Intent intent = new Intent(FoodItemListActivity.this, FoodItemDetailsActivity.class);
                 intent.putExtra("foodItem", selected);
                 startActivity(intent);
+            }
+        });
+
+        binding.lvFoodItems.setOnItemLongClickListener(new AdapterView.OnItemLongClickListener() {
+            @Override
+            public boolean onItemLongClick(AdapterView<?> parent, View view, int position, long id) {
+                FoodItem item = foodItems.get(position);
+                foodItemsRef.child(item.getKey()).removeValue();
+                return true;
             }
         });
 

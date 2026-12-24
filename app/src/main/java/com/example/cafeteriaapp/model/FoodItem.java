@@ -4,6 +4,7 @@ import java.io.Serializable;
 
 public class FoodItem implements Serializable {
 
+    private String key;
     private String name;
     private String category;
     private double price;
@@ -19,6 +20,14 @@ public class FoodItem implements Serializable {
         setPrice(price);
         setPrepTime(prepTime);
         setAvailable(available);
+    }
+
+    public String getKey() {
+        return key;
+    }
+
+    public void setKey(String key) {
+        this.key = key;
     }
 
     public String getName() {
