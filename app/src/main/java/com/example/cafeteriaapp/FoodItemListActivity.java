@@ -88,5 +88,13 @@ public class FoodItemListActivity extends AppCompatActivity {
                 startActivity(intent);
             }
         });
+
+        binding.btnAdd.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Intent intent = new Intent(FoodItemListActivity.this, AddFoodItemActivity.class);
+                startActivity(intent);
+            }
+        });
     }
 }
