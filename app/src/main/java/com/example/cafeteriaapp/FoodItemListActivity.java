@@ -14,6 +14,7 @@ import androidx.appcompat.widget.Toolbar;
 import com.example.cafeteriaapp.adapter.FoodItemAdapter;
 import com.example.cafeteriaapp.databinding.ActivityFoodItemListBinding;
 import com.example.cafeteriaapp.model.FoodItem;
+import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.database.DataSnapshot;
 import com.google.firebase.database.DatabaseError;
 import com.google.firebase.database.DatabaseReference;
@@ -93,12 +94,21 @@ public class FoodItemListActivity extends AppCompatActivity {
             }
         });
 
-        binding.lvFoodItems.setOnItemLongClickListener(new AdapterView.OnItemLongClickListener() {
+        binding.btnAdd.setVisibility(View.GONE);
+
+        String uid = FirebaseAuth.getInstance().getCurrentUser().getUid();
+        database.getReference("workers").child(uid).addListenerForSingleValueEvent(new ValueEventListener() {
             @Override
-            public boolean onItemLongClick(AdapterView<?> parent, View view, int position, long id) {
-                FoodItem item = foodItems.get(position);
-                foodItemsRef.child(item.getKey()).removeValue();
-                return true;
+            public void onDataChange(@NonNull DataSnapshot snapshot) {
+                if (Boolean.TRUE.equals(snapshot.getValue())) {
+                    binding.btnAdd.setVisibility(View.VISIBLE);
+                    setDeleteListener();
+                }
+            }
+
+            @Override
+            public void onCancelled(@NonNull DatabaseError error) {
+                Toast.makeText(FoodItemListActivity.this, error.getMessage(), Toast.LENGTH_SHORT).show();
             }
         });
 
@@ -107,6 +117,17 @@ public class FoodItemListActivity extends AppCompatActivity {
             public void onClick(View v) {
                 Intent intent = new Intent(FoodItemListActivity.this, AddFoodItemActivity.class);
                 startActivity(intent);
+            }
+        });
+    }
+
+    private void setDeleteListener() {
+        binding.lvFoodItems.setOnItemLongClickListener(new AdapterView.OnItemLongClickListener() {
+            @Override
+            public boolean onItemLongClick(AdapterView<?> parent, View view, int position, long id) {
+                FoodItem item = foodItems.get(position);
+                foodItemsRef.child(item.getKey()).removeValue();
+                return true;
             }
         });
     }
