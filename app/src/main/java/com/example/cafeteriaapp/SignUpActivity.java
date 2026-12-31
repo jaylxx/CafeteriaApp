@@ -7,19 +7,28 @@ import android.widget.Button;
 import android.widget.EditText;
 import android.widget.Toast;
 
+import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
+
+import com.google.android.gms.tasks.OnCompleteListener;
+import com.google.android.gms.tasks.Task;
+import com.google.firebase.auth.AuthResult;
+import com.google.firebase.auth.FirebaseAuth;
 
 public class SignUpActivity extends AppCompatActivity {
 
-    EditText etUsername, etPassword, etConfirm;
+    EditText etEmail, etPassword, etConfirm;
     Button btnSignUp;
+    private FirebaseAuth auth;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_sign_up);
 
-        etUsername = findViewById(R.id.etUsername);
+        auth = FirebaseAuth.getInstance();
+
+        etEmail = findViewById(R.id.etEmail);
         etPassword = findViewById(R.id.etPassword);
         etConfirm = findViewById(R.id.etConfirm);
         btnSignUp = findViewById(R.id.btnSignUp);
@@ -27,12 +36,12 @@ public class SignUpActivity extends AppCompatActivity {
         btnSignUp.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                String username = etUsername.getText().toString().trim();
+                String email = etEmail.getText().toString().trim();
                 String password = etPassword.getText().toString().trim();
                 String confirm = etConfirm.getText().toString().trim();
 
-                if (username.isEmpty()) {
-                    etUsername.setError("יש להזין שם משתמש");
+                if (email.isEmpty()) {
+                    etEmail.setError("יש להזין אימייל");
                     return;
                 }
                 if (password.length() < 6) {
@@ -44,12 +53,17 @@ public class SignUpActivity extends AppCompatActivity {
                     return;
                 }
 
-                Toast.makeText(SignUpActivity.this, "נרשמת בהצלחה", Toast.LENGTH_SHORT).show();
-                Intent intent = new Intent(SignUpActivity.this, SignInActivity.class);
-                intent.putExtra("username", username);
-                intent.putExtra("password", password);
-                startActivity(intent);
-                finish();
+                auth.createUserWithEmailAndPassword(email, password).addOnCompleteListener(new OnCompleteListener<AuthResult>() {
+                    @Override
+                    public void onComplete(@NonNull Task<AuthResult> task) {
+                        if (task.isSuccessful()) {
+                            startActivity(new Intent(SignUpActivity.this, HomeActivity.class));
+                            finish();
+                        } else {
+                            Toast.makeText(SignUpActivity.this, task.getException().getMessage(), Toast.LENGTH_LONG).show();
+                        }
+                    }
+                });
             }
         });
     }
