@@ -170,6 +170,9 @@ public class ChooseBreakActivity extends AppCompatActivity {
         String key = rootRef.child("users").child(uid).child("orders").push().getKey();
         Order order = new Order(key, date, schoolBreak.getNumber(), schoolBreak.getTimeText(),
                 new ArrayList<>(Cart.getItems()), Cart.getTotal(), Cart.getPrepTime());
+        String email = FirebaseAuth.getInstance().getCurrentUser().getEmail();
+        order.setCustomerName(email.split("@")[0]);
+        order.setUserId(uid);
 
         HashMap<String, Object> updates = new HashMap<>();
         updates.put("users/" + uid + "/orders/" + key, order);

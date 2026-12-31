@@ -1,5 +1,7 @@
 package com.example.cafeteriaapp.model;
 
+import com.google.firebase.database.Exclude;
+
 import java.util.ArrayList;
 
 public class Order {
@@ -12,6 +14,8 @@ public class Order {
     private double total;
     private int prepTime;
     private String status;
+    private String customerName;
+    private String userId;
 
     public Order() {
     }
@@ -89,5 +93,33 @@ public class Order {
 
     public void setStatus(String status) {
         this.status = status;
+    }
+
+    public String getCustomerName() {
+        return customerName;
+    }
+
+    public void setCustomerName(String customerName) {
+        this.customerName = customerName;
+    }
+
+    public String getUserId() {
+        return userId;
+    }
+
+    public void setUserId(String userId) {
+        this.userId = userId;
+    }
+
+    @Exclude
+    public String getItemsText() {
+        String text = "";
+        for (FoodItem item : items) {
+            if (!text.isEmpty()) {
+                text += ", ";
+            }
+            text += item.getName();
+        }
+        return text;
     }
 }
