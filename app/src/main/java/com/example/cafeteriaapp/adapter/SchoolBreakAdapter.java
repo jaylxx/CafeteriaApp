@@ -19,6 +19,7 @@ public class SchoolBreakAdapter extends ArrayAdapter<SchoolBreak> {
 
     private int orderPrep;
     private int now;
+    private SchoolBreak recommended;
 
     public SchoolBreakAdapter(Context context, ArrayList<SchoolBreak> breaks, int orderPrep) {
         super(context, 0, breaks);
@@ -27,6 +28,10 @@ public class SchoolBreakAdapter extends ArrayAdapter<SchoolBreak> {
 
     public void setNow(int now) {
         this.now = now;
+    }
+
+    public void setRecommended(SchoolBreak recommended) {
+        this.recommended = recommended;
     }
 
     @NonNull
@@ -48,13 +53,28 @@ public class SchoolBreakAdapter extends ArrayAdapter<SchoolBreak> {
         binding.tvReady.setText("מוכן ב-" + SchoolBreak.formatTime(schoolBreak.getReadyTime(orderPrep, now)));
         binding.tvMinutes.setText(minutes + " דק' לאכול");
 
+        float density = getContext().getResources().getDisplayMetrics().density;
+        if (schoolBreak == recommended) {
+            binding.cardBreak.setStrokeWidth(Math.round(2 * density));
+            binding.cardBreak.setStrokeColor(getContext().getColor(R.color.orange));
+            binding.cardBreak.setCardBackgroundColor(getContext().getColor(R.color.orange_light));
+            binding.tvRecommended.setVisibility(View.VISIBLE);
+        } else {
+            binding.cardBreak.setStrokeWidth(Math.round(density));
+            binding.cardBreak.setStrokeColor(getContext().getColor(R.color.border));
+            binding.cardBreak.setCardBackgroundColor(getContext().getColor(R.color.white));
+            binding.tvRecommended.setVisibility(View.GONE);
+        }
+
         if (schoolBreak.isOver(now)) {
+            binding.cardBreak.setAlpha(0.5f);
             binding.tvBreak.setTextColor(getContext().getColor(R.color.gray));
             binding.tvTime.setTextColor(getContext().getColor(R.color.gray));
             binding.tvReady.setVisibility(View.GONE);
             binding.tvMinutes.setVisibility(View.GONE);
             setStatus(binding, "הסתיימה", R.drawable.chip_over, R.color.gray);
         } else {
+            binding.cardBreak.setAlpha(1f);
             binding.tvBreak.setTextColor(getContext().getColor(R.color.black));
             binding.tvTime.setTextColor(getContext().getColor(R.color.orange));
             binding.tvReady.setVisibility(View.VISIBLE);

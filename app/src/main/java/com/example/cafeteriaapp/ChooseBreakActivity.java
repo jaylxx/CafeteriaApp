@@ -102,25 +102,27 @@ public class ChooseBreakActivity extends AppCompatActivity {
     private void updateBreaks() {
         Calendar calendar = Calendar.getInstance();
         now = calendar.get(Calendar.HOUR_OF_DAY) * 60 + calendar.get(Calendar.MINUTE);
+        SchoolBreak recommended = getRecommended();
         adapter.setNow(now);
+        adapter.setRecommended(recommended);
         adapter.notifyDataSetChanged();
-        binding.tvRecommended.setText(getRecommendedText());
+
+        if (recommended != null) {
+            binding.tvRecommended.setText("באיזו הפסקה לאסוף?");
+        } else if (breaks.get(breaks.size() - 1).isOver(now)) {
+            binding.tvRecommended.setText("אין עוד הפסקות היום");
+        } else {
+            binding.tvRecommended.setText("אין הפסקה מומלצת");
+        }
     }
 
-    private String getRecommendedText() {
-        boolean allOver = true;
+    private SchoolBreak getRecommended() {
         for (SchoolBreak schoolBreak : breaks) {
-            if (!schoolBreak.isOver(now)) {
-                allOver = false;
-                if (schoolBreak.getMinutesToEat(Cart.getPrepTime(), now) >= 10) {
-                    return "מומלץ: \u200E" + schoolBreak.getTimeText();
-                }
+            if (!schoolBreak.isOver(now) && schoolBreak.getMinutesToEat(Cart.getPrepTime(), now) >= 10) {
+                return schoolBreak;
             }
         }
-        if (allOver) {
-            return "אין עוד הפסקות היום";
-        }
-        return "אין הפסקה מומלצת";
+        return null;
     }
 
     private boolean canOrder(SchoolBreak schoolBreak) {
