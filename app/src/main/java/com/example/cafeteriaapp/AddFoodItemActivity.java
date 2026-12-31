@@ -8,7 +8,6 @@ import androidx.appcompat.app.AppCompatActivity;
 
 import com.example.cafeteriaapp.databinding.ActivityAddFoodItemBinding;
 import com.example.cafeteriaapp.model.FoodItem;
-import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.database.DatabaseReference;
 import com.google.firebase.database.FirebaseDatabase;
 
@@ -30,8 +29,7 @@ public class AddFoodItemActivity extends AppCompatActivity {
             }
         });
 
-        String uid = FirebaseAuth.getInstance().getCurrentUser().getUid();
-        foodItemsRef = FirebaseDatabase.getInstance().getReference("users").child(uid).child("foodItems");
+        foodItemsRef = FirebaseDatabase.getInstance().getReference("foodItems");
 
         binding.btnSave.setOnClickListener(new View.OnClickListener() {
             @Override
