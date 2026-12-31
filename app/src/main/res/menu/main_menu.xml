@@ -14,6 +14,10 @@
         android:title="העגלה שלי" />
 
     <item
+        android:id="@+id/action_logout"
+        android:title="התנתקות" />
+
+    <item
         android:id="@+id/action_exit"
         android:title="יציאה" />
 

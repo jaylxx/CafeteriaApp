@@ -11,6 +11,8 @@ import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.example.cafeteriaapp.databinding.ActivityHomeBinding;
+import com.example.cafeteriaapp.model.Cart;
+import com.google.firebase.auth.FirebaseAuth;
 
 public class HomeActivity extends AppCompatActivity {
 
@@ -53,6 +55,13 @@ public class HomeActivity extends AppCompatActivity {
             return true;
         } else if (item.getItemId() == R.id.action_about) {
             binding.tvStatus.setText("בחרת: אודות");
+            return true;
+        } else if (item.getItemId() == R.id.action_logout) {
+            Cart.clear();
+            FirebaseAuth.getInstance().signOut();
+            Intent intent = new Intent(HomeActivity.this, SignInActivity.class);
+            startActivity(intent);
+            finish();
             return true;
         } else if (item.getItemId() == R.id.action_exit) {
             showExitDialog();
