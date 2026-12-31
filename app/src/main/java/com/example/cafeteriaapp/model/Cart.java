@@ -30,6 +30,14 @@ public class Cart {
         return total;
     }
 
+    public static int getPrepTime() {
+        int prepTime = 0;
+        for (FoodItem item : items) {
+            prepTime += item.getPrepTime();
+        }
+        return prepTime;
+    }
+
     public static void clear() {
         items.clear();
     }
