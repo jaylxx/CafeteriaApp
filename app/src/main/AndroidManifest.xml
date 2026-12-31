@@ -42,6 +42,9 @@
             android:name=".ChooseBreakActivity"
             android:exported="false" />
         <activity
+            android:name=".KitchenActivity"
+            android:exported="false" />
+        <activity
             android:name=".AddFoodItemActivity"
             android:exported="false" />
     </application>
