@@ -1,10 +1,10 @@
 package com.example.cafeteriaapp;
 
 import android.content.DialogInterface;
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.AdapterView;
-import android.widget.Toast;
 
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
@@ -45,7 +45,8 @@ public class CartActivity extends AppCompatActivity {
         binding.btnSendOrder.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                showSendOrderDialog();
+                Intent intent = new Intent(CartActivity.this, ChooseBreakActivity.class);
+                startActivity(intent);
             }
         });
 
@@ -90,22 +91,6 @@ public class CartActivity extends AppCompatActivity {
             }
         });
         builder.setNegativeButton("לא", null);
-        builder.show();
-    }
-
-    private void showSendOrderDialog() {
-        AlertDialog.Builder builder = new AlertDialog.Builder(this);
-        builder.setTitle("שליחת הזמנה");
-        builder.setMessage("לשלוח הזמנה בסך " + getTotalText() + "?");
-        builder.setPositiveButton("שלח", new DialogInterface.OnClickListener() {
-            @Override
-            public void onClick(DialogInterface dialog, int which) {
-                Cart.clear();
-                updateCart();
-                Toast.makeText(CartActivity.this, "ההזמנה נשלחה! אפשר לאסוף בהפסקה", Toast.LENGTH_SHORT).show();
-            }
-        });
-        builder.setNegativeButton("ביטול", null);
         builder.show();
     }
 }

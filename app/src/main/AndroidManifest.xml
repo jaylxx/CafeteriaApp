@@ -39,6 +39,9 @@
             android:name=".CartActivity"
             android:exported="false" />
         <activity
+            android:name=".ChooseBreakActivity"
+            android:exported="false" />
+        <activity
             android:name=".AddFoodItemActivity"
             android:exported="false" />
     </application>
