@@ -32,13 +32,6 @@ public class HomeActivity extends AppCompatActivity {
         String email = FirebaseAuth.getInstance().getCurrentUser().getEmail();
         binding.tvGreeting.setText("שלום, " + email.split("@")[0]);
 
-        binding.btnClear.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                showClearDialog();
-            }
-        });
-
         binding.btnFoodDetails.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -104,11 +97,8 @@ public class HomeActivity extends AppCompatActivity {
 
     @Override
     public boolean onOptionsItemSelected(MenuItem item) {
-        if (item.getItemId() == R.id.action_settings) {
-            binding.tvStatus.setText("בחרת: הגדרות");
-            return true;
-        } else if (item.getItemId() == R.id.action_about) {
-            binding.tvStatus.setText("בחרת: אודות");
+        if (item.getItemId() == R.id.action_about) {
+            showAboutDialog();
             return true;
         } else if (item.getItemId() == R.id.action_logout) {
             Cart.clear();
@@ -128,17 +118,11 @@ public class HomeActivity extends AppCompatActivity {
         return super.onOptionsItemSelected(item);
     }
 
-    private void showClearDialog() {
+    private void showAboutDialog() {
         AlertDialog.Builder builder = new AlertDialog.Builder(this);
-        builder.setTitle("ניקוי הודעה");
-        builder.setMessage("לנקות את ההודעה שעל המסך?");
-        builder.setPositiveButton("כן", new DialogInterface.OnClickListener() {
-            @Override
-            public void onClick(DialogInterface dialog, int which) {
-                binding.tvStatus.setText("");
-            }
-        });
-        builder.setNegativeButton("לא", null);
+        builder.setTitle("אודות");
+        builder.setMessage("הקפיטריה – הזמנת אוכל להפסקה בלי לעמוד בתור.\nפותח על ידי ארטמי פריאדקו");
+        builder.setPositiveButton("סגור", null);
         builder.show();
     }
 
