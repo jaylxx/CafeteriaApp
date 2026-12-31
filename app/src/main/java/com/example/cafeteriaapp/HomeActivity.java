@@ -12,7 +12,10 @@ import androidx.appcompat.app.AppCompatActivity;
 
 import com.example.cafeteriaapp.databinding.ActivityHomeBinding;
 import com.example.cafeteriaapp.model.Cart;
+import com.example.cafeteriaapp.model.SchoolBreak;
 import com.google.firebase.auth.FirebaseAuth;
+
+import java.util.Calendar;
 
 public class HomeActivity extends AppCompatActivity {
 
@@ -25,6 +28,9 @@ public class HomeActivity extends AppCompatActivity {
         setContentView(binding.getRoot());
 
         setSupportActionBar(binding.toolbar);
+
+        String email = FirebaseAuth.getInstance().getCurrentUser().getEmail();
+        binding.tvGreeting.setText("שלום, " + email.split("@")[0]);
 
         binding.btnClear.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -40,6 +46,54 @@ public class HomeActivity extends AppCompatActivity {
                 startActivity(intent);
             }
         });
+
+        binding.btnCart.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Intent intent = new Intent(HomeActivity.this, CartActivity.class);
+                startActivity(intent);
+            }
+        });
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        updateBreak();
+        updateCartCount();
+    }
+
+    private void updateBreak() {
+        Calendar calendar = Calendar.getInstance();
+        int now = calendar.get(Calendar.HOUR_OF_DAY) * 60 + calendar.get(Calendar.MINUTE);
+
+        for (SchoolBreak schoolBreak : SchoolBreak.getAll()) {
+            if (!schoolBreak.isOver(now)) {
+                binding.tvBreakTime.setVisibility(View.VISIBLE);
+                binding.tvBreakLeft.setVisibility(View.VISIBLE);
+                binding.tvBreakTime.setText(schoolBreak.getTimeText());
+                if (now >= schoolBreak.getStart()) {
+                    binding.tvBreakTitle.setText("הפסקה עכשיו");
+                    binding.tvBreakLeft.setText("נשארו " + (schoolBreak.getEnd() - now) + " דק'");
+                } else {
+                    binding.tvBreakTitle.setText("ההפסקה הבאה");
+                    binding.tvBreakLeft.setText("מתחילה בעוד " + (schoolBreak.getStart() - now) + " דק'");
+                }
+                return;
+            }
+        }
+
+        binding.tvBreakTitle.setText("אין עוד הפסקות היום");
+        binding.tvBreakTime.setVisibility(View.GONE);
+        binding.tvBreakLeft.setVisibility(View.GONE);
+    }
+
+    private void updateCartCount() {
+        if (Cart.getCount() == 0) {
+            binding.tvCartCount.setText("ריקה");
+        } else {
+            binding.tvCartCount.setText(Cart.getCount() + " מנות");
+        }
     }
 
     @Override

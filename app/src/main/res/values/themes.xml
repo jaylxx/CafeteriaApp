@@ -5,6 +5,7 @@
         <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
         <item name="popupMenuBackground">@color/white</item>
         <item name="colorSurfaceContainer">@color/white</item>
+        <item name="android:windowLightStatusBar">true</item>
     </style>
 
     <style name="Theme.CafeteriaApp" parent="Base.Theme.CafeteriaApp" />
