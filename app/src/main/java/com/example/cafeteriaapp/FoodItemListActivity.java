@@ -14,6 +14,7 @@ import androidx.appcompat.widget.Toolbar;
 import com.example.cafeteriaapp.adapter.FoodItemAdapter;
 import com.example.cafeteriaapp.databinding.ActivityFoodItemListBinding;
 import com.example.cafeteriaapp.model.FoodItem;
+import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.database.DataSnapshot;
 import com.google.firebase.database.DatabaseError;
 import com.google.firebase.database.DatabaseReference;
@@ -28,6 +29,7 @@ public class FoodItemListActivity extends AppCompatActivity {
     private ArrayList<FoodItem> foodItems;
     private FoodItemAdapter adapter;
     private DatabaseReference foodItemsRef;
+    private ValueEventListener foodItemsListener;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -59,9 +61,10 @@ public class FoodItemListActivity extends AppCompatActivity {
         adapter = new FoodItemAdapter(this, foodItems);
         binding.lvFoodItems.setAdapter(adapter);
 
+        String uid = FirebaseAuth.getInstance().getCurrentUser().getUid();
         FirebaseDatabase database = FirebaseDatabase.getInstance();
-        foodItemsRef = database.getReference("foodItems");
-        foodItemsRef.addValueEventListener(new ValueEventListener() {
+        foodItemsRef = database.getReference("users").child(uid).child("foodItems");
+        foodItemsListener = new ValueEventListener() {
             @Override
             public void onDataChange(@NonNull DataSnapshot snapshot) {
                 foodItems.clear();
@@ -79,7 +82,8 @@ public class FoodItemListActivity extends AppCompatActivity {
             public void onCancelled(@NonNull DatabaseError error) {
                 Toast.makeText(FoodItemListActivity.this, error.getMessage(), Toast.LENGTH_SHORT).show();
             }
-        });
+        };
+        foodItemsRef.addValueEventListener(foodItemsListener);
 
         binding.lvFoodItems.setOnItemClickListener(new AdapterView.OnItemClickListener() {
             @Override
@@ -107,5 +111,11 @@ public class FoodItemListActivity extends AppCompatActivity {
                 startActivity(intent);
             }
         });
+    }
+
+    @Override
+    protected void onDestroy() {
+        super.onDestroy();
+        foodItemsRef.removeEventListener(foodItemsListener);
     }
 }
