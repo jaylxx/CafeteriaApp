@@ -49,7 +49,11 @@ public class CartActivity extends AppCompatActivity {
                 startActivity(intent);
             }
         });
+    }
 
+    @Override
+    protected void onResume() {
+        super.onResume();
         updateCart();
     }
 
